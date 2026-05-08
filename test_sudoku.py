@@ -43,8 +43,11 @@ def test_is_valid_move():
     
     assert len(valid_values) > 0, "Should have at least one valid value for empty cell"
     
-    invalid_value = valid_values[0]
-    assert not board.is_valid_move(row, col, invalid_value), "Should not allow same value in same row"
+    # Place a valid value
+    board.place_number(row, col, valid_values[0])
+    
+    # Now same value in same row should be invalid
+    assert not board.is_valid_move(row, (col + 1) % 9, valid_values[0]), "Should not allow same value in same row"
     
     print(f"  PASSED: Move validation works correctly")
 
